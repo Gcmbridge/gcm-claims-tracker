@@ -457,13 +457,13 @@ const STATE_PROGRAMS={
      ]},
     {id:'uhc_dsnp_tx',name:'UHC DSNP',payers:['UHC DSNP'],note:'DAL 5568 — 85% of CMS RBRVS Dallas locality (0441211). Rates are approximate — verify at uhcprovider.com. 95-day timely filing required.',
      codes:[
-       {key:'99213',code:'99213',mod:'',desc:'E&M Office Visit — Established Patient, Moderate',unit:'per visit',rate:66.96},
-       {key:'99214',code:'99214',mod:'',desc:'E&M Office Visit — Established Patient, Mod-High',unit:'per visit',rate:98.73},
-       {key:'99215',code:'99215',mod:'',desc:'E&M Office Visit — Established Patient, High',unit:'per visit',rate:142.51},
-       {key:'99490',code:'99490',mod:'',desc:'Chronic Care Management 20+ min',unit:'per month',rate:53.23},
-       {key:'99491',code:'99491',mod:'',desc:'Chronic Care Management 30+ min',unit:'per month',rate:72.11},
-       {key:'99495',code:'99495',mod:'',desc:'Transitional Care Mgmt — Moderate Complexity (14 days)',unit:'per episode',rate:184.58},
-       {key:'99496',code:'99496',mod:'',desc:'Transitional Care Mgmt — High Complexity (7 days)',unit:'per episode',rate:237.80},
+       {key:'99213',code:'99213',mod:'',desc:'E&M Office Visit — Established Patient, Moderate',unit:'per visit',rate:66.96,eligible:'LPC · LPC/LCDC'},
+       {key:'99214',code:'99214',mod:'',desc:'E&M Office Visit — Established Patient, Mod-High',unit:'per visit',rate:98.73,eligible:'LPC · LPC/LCDC'},
+       {key:'99215',code:'99215',mod:'',desc:'E&M Office Visit — Established Patient, High',unit:'per visit',rate:142.51,eligible:'LPC · LPC/LCDC'},
+       {key:'99490',code:'99490',mod:'',desc:'Chronic Care Management 20+ min',unit:'per month',rate:53.23,eligible:'LPC · LPC/LCDC (CM may provide under supervision)'},
+       {key:'99491',code:'99491',mod:'',desc:'Chronic Care Management 30+ min',unit:'per month',rate:72.11,eligible:'LPC · LPC/LCDC (CM may provide under supervision)'},
+       {key:'99495',code:'99495',mod:'',desc:'Transitional Care Mgmt — Moderate Complexity (14 days)',unit:'per episode',rate:184.58,eligible:'LPC · LPC/LCDC'},
+       {key:'99496',code:'99496',mod:'',desc:'Transitional Care Mgmt — High Complexity (7 days)',unit:'per episode',rate:237.80,eligible:'LPC · LPC/LCDC'},
      ]},
   ],
   AZ:[
@@ -477,25 +477,25 @@ const STATE_PROGRAMS={
   OK:[
     {id:'uhc_dsnp_ok',name:'UHC DSNP',payers:['UHC DSNP'],note:'NATL 1618B — 77% of 2024 CMS RBRVS national rates. Rates are approximate — verify at uhcprovider.com. 95-day timely filing required.',
      codes:[
-       {key:'99213',code:'99213',mod:'',desc:'E&M Office Visit — Established Patient, Moderate',unit:'per visit',rate:60.06},
-       {key:'99214',code:'99214',mod:'',desc:'E&M Office Visit — Established Patient, Mod-High',unit:'per visit',rate:88.55},
-       {key:'99215',code:'99215',mod:'',desc:'E&M Office Visit — Established Patient, High',unit:'per visit',rate:127.82},
-       {key:'99490',code:'99490',mod:'',desc:'Chronic Care Management 20+ min',unit:'per month',rate:47.74},
-       {key:'99491',code:'99491',mod:'',desc:'Chronic Care Management 30+ min',unit:'per month',rate:64.68},
-       {key:'99495',code:'99495',mod:'',desc:'Transitional Care Mgmt — Moderate Complexity (14 days)',unit:'per episode',rate:165.55},
-       {key:'99496',code:'99496',mod:'',desc:'Transitional Care Mgmt — High Complexity (7 days)',unit:'per episode',rate:213.29},
+       {key:'99213',code:'99213',mod:'',desc:'E&M Office Visit — Established Patient, Moderate',unit:'per visit',rate:60.06,eligible:'LPC · LPC/LCDC'},
+       {key:'99214',code:'99214',mod:'',desc:'E&M Office Visit — Established Patient, Mod-High',unit:'per visit',rate:88.55,eligible:'LPC · LPC/LCDC'},
+       {key:'99215',code:'99215',mod:'',desc:'E&M Office Visit — Established Patient, High',unit:'per visit',rate:127.82,eligible:'LPC · LPC/LCDC'},
+       {key:'99490',code:'99490',mod:'',desc:'Chronic Care Management 20+ min',unit:'per month',rate:47.74,eligible:'LPC · LPC/LCDC (CM may provide under supervision)'},
+       {key:'99491',code:'99491',mod:'',desc:'Chronic Care Management 30+ min',unit:'per month',rate:64.68,eligible:'LPC · LPC/LCDC (CM may provide under supervision)'},
+       {key:'99495',code:'99495',mod:'',desc:'Transitional Care Mgmt — Moderate Complexity (14 days)',unit:'per episode',rate:165.55,eligible:'LPC · LPC/LCDC'},
+       {key:'99496',code:'99496',mod:'',desc:'Transitional Care Mgmt — High Complexity (7 days)',unit:'per episode',rate:213.29,eligible:'LPC · LPC/LCDC'},
      ]},
   ],
   AR:[
     {id:'uhc_dsnp_ar',name:'UHC DSNP',payers:['UHC DSNP'],note:'NATL 1618B — 77% of 2024 CMS RBRVS national rates. Rates are approximate — verify at uhcprovider.com. 95-day timely filing required.',
      codes:[
-       {key:'99213',code:'99213',mod:'',desc:'E&M Office Visit — Established Patient, Moderate',unit:'per visit',rate:60.06},
-       {key:'99214',code:'99214',mod:'',desc:'E&M Office Visit — Established Patient, Mod-High',unit:'per visit',rate:88.55},
-       {key:'99215',code:'99215',mod:'',desc:'E&M Office Visit — Established Patient, High',unit:'per visit',rate:127.82},
-       {key:'99490',code:'99490',mod:'',desc:'Chronic Care Management 20+ min',unit:'per month',rate:47.74},
-       {key:'99491',code:'99491',mod:'',desc:'Chronic Care Management 30+ min',unit:'per month',rate:64.68},
-       {key:'99495',code:'99495',mod:'',desc:'Transitional Care Mgmt — Moderate Complexity (14 days)',unit:'per episode',rate:165.55},
-       {key:'99496',code:'99496',mod:'',desc:'Transitional Care Mgmt — High Complexity (7 days)',unit:'per episode',rate:213.29},
+       {key:'99213',code:'99213',mod:'',desc:'E&M Office Visit — Established Patient, Moderate',unit:'per visit',rate:60.06,eligible:'LPC · LPC/LCDC'},
+       {key:'99214',code:'99214',mod:'',desc:'E&M Office Visit — Established Patient, Mod-High',unit:'per visit',rate:88.55,eligible:'LPC · LPC/LCDC'},
+       {key:'99215',code:'99215',mod:'',desc:'E&M Office Visit — Established Patient, High',unit:'per visit',rate:127.82,eligible:'LPC · LPC/LCDC'},
+       {key:'99490',code:'99490',mod:'',desc:'Chronic Care Management 20+ min',unit:'per month',rate:47.74,eligible:'LPC · LPC/LCDC (CM may provide under supervision)'},
+       {key:'99491',code:'99491',mod:'',desc:'Chronic Care Management 30+ min',unit:'per month',rate:64.68,eligible:'LPC · LPC/LCDC (CM may provide under supervision)'},
+       {key:'99495',code:'99495',mod:'',desc:'Transitional Care Mgmt — Moderate Complexity (14 days)',unit:'per episode',rate:165.55,eligible:'LPC · LPC/LCDC'},
+       {key:'99496',code:'99496',mod:'',desc:'Transitional Care Mgmt — High Complexity (7 days)',unit:'per episode',rate:213.29,eligible:'LPC · LPC/LCDC'},
      ]},
   ],
 };
@@ -713,13 +713,14 @@ function showRateState(state,btn){
       ${prog.note?`<div class="rate-note" style="margin-bottom:8px">&#9888; ${prog.note}</div>`:''}
       <div style="font-size:11px;color:#999;margin-bottom:6px">Payers: ${prog.payers.join(', ')}</div>
       <table class="rate-table">
-        <tr><th>Code</th><th>Modifier</th><th>Description</th><th>Unit</th><th>Rate</th></tr>
+        <tr><th>Code</th><th>Modifier</th><th>Description</th><th>Unit</th><th>Rate</th><th>Eligible</th></tr>
         ${prog.codes.map(c=>`<tr>
           <td><span class="rate-code">${c.code}</span></td>
           <td><span class="rate-code">${c.mod||'—'}</span></td>
           <td>${c.desc}</td>
           <td style="color:#888;font-size:11px">${c.unit}</td>
           <td style="font-weight:600">${c.rate>0?fmt(c.rate):'<span style="color:#BA7517">Verify</span>'}</td>
+          <td style="font-size:11px">${c.eligible?`<span style="background:#E1F5EE;color:#0F6E56;padding:2px 6px;border-radius:10px;font-weight:600;white-space:nowrap">${c.eligible}</span>`:'<span style="color:#999">All</span>'}</td>
         </tr>`).join('')}
       </table>
     </div>`;
@@ -753,7 +754,7 @@ function selectProgram(progId,btn){
   const csec=document.getElementById('code-section');
   const cbtns=document.getElementById('code-btns');
   csec.style.display='block';
-  cbtns.innerHTML=prog.codes.map(c=>`<button class="opt-btn" onclick="selectCode('${c.key}',${c.rate},this)"><strong>${c.code}</strong>${c.mod?' '+c.mod:''}<br><span style="font-size:11px;font-weight:400">${c.desc}</span><br><span style="font-size:12px;color:#0F6E56">${c.rate>0?fmt(c.rate)+' / '+c.unit:'Rate: Verify'}</span></button>`).join('');
+  cbtns.innerHTML=prog.codes.map(c=>`<button class="opt-btn" onclick="selectCode('${c.key}',${c.rate},this)"><strong>${c.code}</strong>${c.mod?' '+c.mod:''}<br><span style="font-size:11px;font-weight:400">${c.desc}</span><br><span style="font-size:12px;color:#0F6E56">${c.rate>0?fmt(c.rate)+' / '+c.unit:'Rate: Verify'}</span>${c.eligible?`<br><span style="font-size:10px;background:#E1F5EE;color:#0F6E56;padding:2px 6px;border-radius:10px;font-weight:600">&#10003; ${c.eligible}</span>`:''}</button>`).join('');
   const cnote=document.getElementById('code-note');
   if(prog.note){cnote.textContent='⚠ '+prog.note;cnote.style.display='block';}
   else{cnote.style.display='none';}
