@@ -48,7 +48,7 @@ body{font-family:'DM Sans',sans-serif;background:#F4F3EF;color:#1A1A18;min-heigh
 .ml-auto{margin-left:auto}
 .table-card{background:#fff;border:1px solid #E2E0D8;border-radius:14px;overflow:hidden}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:960px}
+table{width:100%;border-collapse:collapse;min-width:1100px}
 th{font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.05em;padding:11px 12px;background:#F8F7F4;border-bottom:1px solid #E2E0D8;text-align:left;white-space:nowrap}
 td{font-size:13px;color:#1A1A18;padding:11px 12px;border-bottom:1px solid #F0EEE8;vertical-align:middle}
 tr:last-child td{border-bottom:none}
@@ -226,7 +226,7 @@ tbody tr:hover td{background:#FAFAF7}
             <thead>
               <tr>
                 <th>DOS</th><th>Client</th><th>Provider / NPI</th><th>State</th><th>Program</th>
-                <th>Code</th><th>Units</th><th>Billed</th><th>Prov Pay</th>
+                <th>Code</th><th>Units</th><th>Dx Codes</th><th>Pointer</th><th>Billed</th><th>Prov Pay</th>
                 <th>GCM Net</th><th>Status</th><th>Actions</th>
               </tr>
             </thead>
@@ -324,6 +324,32 @@ tbody tr:hover td{background:#FAFAF7}
     <div class="modal-section">
       <div class="modal-section-label">Provider</div>
       <div class="btn-grid" id="provider-btns"></div>
+      <div id="prov-rate-display" style="display:none;margin-top:8px;font-size:12px;background:#E1F5EE;color:#0F6E56;padding:5px 12px;border-radius:8px;font-weight:600;width:fit-content"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Diagnosis Codes (ICD-10)</div>
+      <div class="form-row" style="margin-bottom:0">
+        <div class="fg"><label>Dx 1 (Primary)</label><input type="text" id="f-dx1" placeholder="e.g. F33.1" style="text-transform:uppercase"></div>
+        <div class="fg"><label>Dx 2</label><input type="text" id="f-dx2" placeholder="e.g. F41.1" style="text-transform:uppercase"></div>
+        <div class="fg"><label>Dx 3</label><input type="text" id="f-dx3" placeholder="Optional" style="text-transform:uppercase"></div>
+        <div class="fg"><label>Dx 4</label><input type="text" id="f-dx4" placeholder="Optional" style="text-transform:uppercase"></div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Diagnosis Pointer</div>
+      <div class="btn-grid" id="pointer-btns">
+        <button class="opt-btn" onclick="selectOpt('pointer','A',this)">A</button>
+        <button class="opt-btn" onclick="selectOpt('pointer','B',this)">B</button>
+        <button class="opt-btn" onclick="selectOpt('pointer','C',this)">C</button>
+        <button class="opt-btn" onclick="selectOpt('pointer','D',this)">D</button>
+        <button class="opt-btn" onclick="selectOpt('pointer','AB',this)">A B</button>
+        <button class="opt-btn" onclick="selectOpt('pointer','ABC',this)">A B C</button>
+        <button class="opt-btn" onclick="selectOpt('pointer','ABCD',this)">A B C D</button>
+      </div>
     </div>
 
     <div class="divider"></div>
@@ -534,7 +560,7 @@ const SEED_CLAIMS=[
 
 let claims=[],providers=[],clients=[],editId=null,nextId=200,nextPId=200,nextCId=200;
 let currentScope='all';
-const fs={status:'Draft',state:'',program:'',code:'',codeKey:'',payer:'',provider:'',providerRate:0.75,providerNpi:'',client:''};
+const fs={status:'Draft',state:'',program:'',code:'',codeKey:'',payer:'',provider:'',providerRate:0.75,providerNpi:'',client:'',pointer:''};
 let editProvId=null,editClientId=null,newProvRate='0.75',newClientPayer='Curative',newProvStates=[];
 
 function checkPw(){
@@ -623,6 +649,7 @@ function render(){
   f.forEach(c=>{
     const cpay=pp(c);const cnet=gn(c);const pctLabel=Math.round(Number(c.provRate||0.75)*100)+'%';
     const warn=c.notes&&c.notes.length>0;
+    const dxList=[c.dx1,c.dx2,c.dx3,c.dx4].filter(Boolean).join(', ');
     rows+=`<tr class="${warn?'warn-row':''}">
       <td style="white-space:nowrap">${fmtDate(c.dos)}</td>
       <td style="font-size:12px">${c.client}</td>
@@ -631,6 +658,8 @@ function render(){
       <td style="font-size:11px;color:#666">${c.programName||''}</td>
       <td><span class="code-tag">${c.code}</span>${c.mod?`<span class="mod-tag">${c.mod}</span>`:''}</td>
       <td style="text-align:center">${c.units}</td>
+      <td style="font-size:11px;font-family:'DM Mono',monospace;color:#444">${dxList||'<span style="color:#ccc">—</span>'}</td>
+      <td style="font-size:12px;font-weight:600;color:#185FA5">${c.pointer||'<span style="color:#ccc;font-weight:400">—</span>'}</td>
       <td style="font-weight:600">${fmt(c.amount)}</td>
       <td style="font-size:12px">${fmt(cpay)} <span style="color:#999">(${pctLabel})</span></td>
       <td class="gcm-net">${fmt(cnet)}</td>
@@ -646,7 +675,7 @@ function render(){
   });
   if(f.length>1){
     const tot=f.reduce((a,c)=>a+Number(c.amount),0);const tp=f.reduce((a,c)=>a+pp(c),0);const tn=f.reduce((a,c)=>a+gn(c),0);
-    rows+=`<tr class="total-row"><td colspan="7" style="text-align:right;color:#999">Total (${f.length})</td><td>${fmt(tot)}</td><td>${fmt(tp)}</td><td style="color:#0F6E56">${fmt(tn)}</td><td colspan="2"></td></tr>`;
+    rows+=`<tr class="total-row"><td colspan="9" style="text-align:right;color:#999">Total (${f.length})</td><td>${fmt(tot)}</td><td>${fmt(tp)}</td><td style="color:#0F6E56">${fmt(tn)}</td><td colspan="2"></td></tr>`;
   }
   document.getElementById('tbody').innerHTML=rows||`<tr><td colspan="12" style="text-align:center;color:#999;padding:3rem;font-size:14px">No claims match this filter.</td></tr>`;
 }
@@ -823,6 +852,9 @@ function selectProvider(id,btn){
   fs.provider=p.name;fs.providerRate=p.rate;fs.providerNpi=p.npi;
   document.getElementById('provider-btns').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected');
+  const disp=document.getElementById('prov-rate-display');
+  disp.style.display='block';
+  disp.textContent='Contract rate: '+Math.round(p.rate*100)+'% — Provider pay auto-applied';
   calcPP();
 }
 
@@ -843,9 +875,10 @@ function calcPP(){
 }
 
 function resetModal(){
-  Object.assign(fs,{status:'Draft',state:'',program:'',code:'',codeKey:'',mod:'',payer:'',provider:'',providerRate:0.75,providerNpi:'',client:''});
-  ['f-dos','f-amount','f-start','f-end','f-notes','f-provpay'].forEach(id=>document.getElementById(id).value='');
+  Object.assign(fs,{status:'Draft',state:'',program:'',code:'',codeKey:'',mod:'',payer:'',provider:'',providerRate:0.75,providerNpi:'',client:'',pointer:''});
+  ['f-dos','f-amount','f-start','f-end','f-notes','f-provpay','f-dx1','f-dx2','f-dx3','f-dx4'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('f-units').value=1;
+  const disp=document.getElementById('prov-rate-display');if(disp)disp.style.display='none';
   document.querySelectorAll('#modal .opt-btn').forEach(b=>b.classList.remove('selected'));
   document.querySelectorAll('#modal .opt-btn.s-draft').forEach(b=>b.classList.add('selected'));
   document.getElementById('program-section').style.display='none';
@@ -860,7 +893,7 @@ function editClaim(id){
   const c=claims.find(x=>x.id===id);if(!c)return;
   editId=id;document.getElementById('modal-title').textContent='Edit Claim';
   resetModal();
-  fs.status=c.status;fs.state=c.state||'';fs.program=c.program||'';fs.code=c.code;fs.mod=c.mod||'';fs.codeKey=c.codeKey||c.code;fs.payer=c.payer;fs.provider=c.provider;fs.providerRate=c.provRate||0.75;fs.providerNpi=c.npi||'';fs.client=c.client;
+  fs.status=c.status;fs.state=c.state||'';fs.program=c.program||'';fs.code=c.code;fs.mod=c.mod||'';fs.codeKey=c.codeKey||c.code;fs.payer=c.payer;fs.provider=c.provider;fs.providerRate=c.provRate||0.75;fs.providerNpi=c.npi||'';fs.client=c.client;fs.pointer=c.pointer||'';
   document.getElementById('f-dos').value=c.dos;
   document.getElementById('f-units').value=c.units;
   document.getElementById('f-amount').value=c.amount;
@@ -868,6 +901,13 @@ function editClaim(id){
   document.getElementById('f-start').value=c.start||'';
   document.getElementById('f-end').value=c.end||'';
   document.getElementById('f-notes').value=c.notes||'';
+  document.getElementById('f-dx1').value=c.dx1||'';
+  document.getElementById('f-dx2').value=c.dx2||'';
+  document.getElementById('f-dx3').value=c.dx3||'';
+  document.getElementById('f-dx4').value=c.dx4||'';
+  const disp=document.getElementById('prov-rate-display');
+  disp.style.display='block';
+  disp.textContent='Contract rate: '+Math.round((c.provRate||0.75)*100)+'% — stored on this claim';
   // Re-highlight state
   if(c.state){
     const stateBtn=document.querySelector(`#modal .opt-btn[onclick*="'${c.state}'"]`);
@@ -912,6 +952,11 @@ function saveClaim(){
     units:parseInt(document.getElementById('f-units').value)||1,
     amount:parseFloat(document.getElementById('f-amount').value)||0,
     provRate:fs.providerRate,payer:fs.payer,status:fs.status,
+    dx1:(document.getElementById('f-dx1').value||'').toUpperCase(),
+    dx2:(document.getElementById('f-dx2').value||'').toUpperCase(),
+    dx3:(document.getElementById('f-dx3').value||'').toUpperCase(),
+    dx4:(document.getElementById('f-dx4').value||'').toUpperCase(),
+    pointer:fs.pointer||'',
     start:document.getElementById('f-start').value,
     end:document.getElementById('f-end').value,
     notes:document.getElementById('f-notes').value,
@@ -1001,8 +1046,8 @@ function getScopedData(scope){
 }
 function buildCSV(data,scope){
   if(scope==='payroll'){return['Provider\tNPI\tClaims\tTotal Billed\tProvider Owed\tGCM Net',...data.map(r=>[r.provider,r.npi,r.claims,r.billed,r.providerOwed,r.gcmNet].join('\t'))].join('\n');}
-  const h='DOS\tClient\tProvider\tNPI\tState\tProgram\tCode\tModifier\tUnits\tBilled\tProv Pay %\tProv Pay $\tGCM Net\tPayer\tStatus\tStart\tEnd\tNotes';
-  const rows=data.map(c=>[fmtDate(c.dos),c.client,c.provider,c.npi||'',c.state||'',c.programName||'',c.code,c.mod||'',c.units,Number(c.amount).toFixed(2),Math.round((c.provRate||0.75)*100)+'%',pp(c).toFixed(2),gn(c).toFixed(2),c.payer,c.status,c.start||'',c.end||'',(c.notes||'').replace(/\t/g,' ')].join('\t'));
+  const h='DOS\tClient\tProvider\tNPI\tState\tProgram\tCode\tModifier\tUnits\tDx1\tDx2\tDx3\tDx4\tPointer\tBilled\tProv Pay %\tProv Pay $\tGCM Net\tPayer\tStatus\tStart\tEnd\tNotes';
+  const rows=data.map(c=>[fmtDate(c.dos),c.client,c.provider,c.npi||'',c.state||'',c.programName||'',c.code,c.mod||'',c.units,c.dx1||'',c.dx2||'',c.dx3||'',c.dx4||'',c.pointer||'',Number(c.amount).toFixed(2),Math.round((c.provRate||0.75)*100)+'%',pp(c).toFixed(2),gn(c).toFixed(2),c.payer,c.status,c.start||'',c.end||'',(c.notes||'').replace(/\t/g,' ')].join('\t'));
   const tot=data.reduce((a,c)=>a+Number(c.amount),0),tp=data.reduce((a,c)=>a+pp(c),0),tn=data.reduce((a,c)=>a+gn(c),0);
   rows.push(`\t\t\t\t\t\t\t\t\t${tot.toFixed(2)}\t\t${tp.toFixed(2)}\t${tn.toFixed(2)}\t\t\t\t\tTOTAL`);
   return [h,...rows].join('\n');
