@@ -578,6 +578,15 @@ function loadAll(){
     providers=d.providers||JSON.parse(JSON.stringify(SEED_PROVIDERS));
     clients=d.clients||JSON.parse(JSON.stringify(SEED_CLIENTS));
     nextId=d.nextId||200;nextPId=d.nextPId||200;nextCId=d.nextCId||200;
+    // Migrate: add any seed providers that are missing
+    let migrated=false;
+    SEED_PROVIDERS.forEach(sp=>{
+      if(!providers.find(p=>p.id===sp.id)){providers.push(sp);migrated=true;}
+    });
+    SEED_CLIENTS.forEach(sc=>{
+      if(!clients.find(c=>c.id===sc.id)){clients.push(sc);migrated=true;}
+    });
+    if(migrated)localStorage.setItem(STORAGE_KEY,JSON.stringify({claims,providers,clients,nextId,nextPId,nextCId}));
   }catch(e){
     claims=JSON.parse(JSON.stringify(SEED_CLAIMS));
     providers=JSON.parse(JSON.stringify(SEED_PROVIDERS));
