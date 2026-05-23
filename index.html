@@ -455,7 +455,7 @@ const STATE_PROGRAMS={
        {key:'S9482',code:'S9482',mod:'',desc:'Case Management (Ages 0–20)',unit:'15 min',rate:12.73},
        {key:'S9482_HQ',code:'S9482',mod:'HQ',desc:'Case Management Group (Ages 0–20)',unit:'per person',rate:1.82},
      ]},
-    {id:'uhc_dsnp_tx',name:'UHC DSNP',payers:['UHC DSNP'],note:'DAL 5568 — 85% of CMS RBRVS Dallas locality (0441211). Rates are approximate — verify at uhcprovider.com. 95-day timely filing required.',
+    {id:'uhc_dsnp_tx',name:'UHC DSNP',payers:['UHC DSNP'],note:'DAL 5568 — 85% of CMS RBRVS Dallas locality (0441211). Referral required — No prior authorization required. 95-day timely filing.',
      codes:[
        {key:'99213',code:'99213',mod:'',desc:'E&M Office Visit — Established Patient, Moderate',unit:'per visit',rate:66.96,eligible:'LPC · LPC/LCDC'},
        {key:'99214',code:'99214',mod:'',desc:'E&M Office Visit — Established Patient, Mod-High',unit:'per visit',rate:98.73,eligible:'LPC · LPC/LCDC'},
@@ -464,6 +464,11 @@ const STATE_PROGRAMS={
        {key:'99491',code:'99491',mod:'',desc:'Chronic Care Management 30+ min',unit:'per month',rate:72.11,eligible:'LPC · LPC/LCDC (CM may provide under supervision)'},
        {key:'99495',code:'99495',mod:'',desc:'Transitional Care Mgmt — Moderate Complexity (14 days)',unit:'per episode',rate:184.58,eligible:'LPC · LPC/LCDC'},
        {key:'99496',code:'99496',mod:'',desc:'Transitional Care Mgmt — High Complexity (7 days)',unit:'per episode',rate:237.80,eligible:'LPC · LPC/LCDC'},
+       {key:'G0019',code:'G0019',mod:'',desc:'Community Health Integration — first 30 min/month',unit:'30 min',rate:58.57,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'G0022',code:'G0022',mod:'',desc:'Community Health Integration — each additional 30 min',unit:'30 min',rate:58.57,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'G0023',code:'G0023',mod:'',desc:'Social Determinants of Health Risk Assessment',unit:'per assessment',rate:15.45,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'T1016',code:'T1016',mod:'',desc:'Case Management — per 15 min',unit:'15 min',rate:18.50,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'T1017',code:'T1017',mod:'',desc:'Targeted Case Management — per 15 min',unit:'15 min',rate:18.50,eligible:'CM · CHW (under LPC supervision)'},
      ]},
   ],
   AZ:[
@@ -475,7 +480,7 @@ const STATE_PROGRAMS={
      ]},
   ],
   OK:[
-    {id:'uhc_dsnp_ok',name:'UHC DSNP',payers:['UHC DSNP'],note:'NATL 1618B — 77% of 2024 CMS RBRVS national rates. Rates are approximate — verify at uhcprovider.com. 95-day timely filing required.',
+    {id:'uhc_dsnp_ok',name:'UHC DSNP',payers:['UHC DSNP'],note:'NATL 1618B — 77% of 2024 CMS RBRVS national rates. Referral required — No prior authorization required. 95-day timely filing.',
      codes:[
        {key:'99213',code:'99213',mod:'',desc:'E&M Office Visit — Established Patient, Moderate',unit:'per visit',rate:60.06,eligible:'LPC · LPC/LCDC'},
        {key:'99214',code:'99214',mod:'',desc:'E&M Office Visit — Established Patient, Mod-High',unit:'per visit',rate:88.55,eligible:'LPC · LPC/LCDC'},
@@ -484,10 +489,15 @@ const STATE_PROGRAMS={
        {key:'99491',code:'99491',mod:'',desc:'Chronic Care Management 30+ min',unit:'per month',rate:64.68,eligible:'LPC · LPC/LCDC (CM may provide under supervision)'},
        {key:'99495',code:'99495',mod:'',desc:'Transitional Care Mgmt — Moderate Complexity (14 days)',unit:'per episode',rate:165.55,eligible:'LPC · LPC/LCDC'},
        {key:'99496',code:'99496',mod:'',desc:'Transitional Care Mgmt — High Complexity (7 days)',unit:'per episode',rate:213.29,eligible:'LPC · LPC/LCDC'},
+       {key:'G0019',code:'G0019',mod:'',desc:'Community Health Integration — first 30 min/month',unit:'30 min',rate:52.52,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'G0022',code:'G0022',mod:'',desc:'Community Health Integration — each additional 30 min',unit:'30 min',rate:52.52,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'G0023',code:'G0023',mod:'',desc:'Social Determinants of Health Risk Assessment',unit:'per assessment',rate:13.86,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'T1016',code:'T1016',mod:'',desc:'Case Management — per 15 min',unit:'15 min',rate:16.00,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'T1017',code:'T1017',mod:'',desc:'Targeted Case Management — per 15 min',unit:'15 min',rate:16.00,eligible:'CM · CHW (under LPC supervision)'},
      ]},
   ],
   AR:[
-    {id:'uhc_dsnp_ar',name:'UHC DSNP',payers:['UHC DSNP'],note:'NATL 1618B — 77% of 2024 CMS RBRVS national rates. Rates are approximate — verify at uhcprovider.com. 95-day timely filing required.',
+    {id:'uhc_dsnp_ar',name:'UHC DSNP',payers:['UHC DSNP'],note:'NATL 1618B — 77% of 2024 CMS RBRVS national rates. Referral required — No prior authorization required. 95-day timely filing.',
      codes:[
        {key:'99213',code:'99213',mod:'',desc:'E&M Office Visit — Established Patient, Moderate',unit:'per visit',rate:60.06,eligible:'LPC · LPC/LCDC'},
        {key:'99214',code:'99214',mod:'',desc:'E&M Office Visit — Established Patient, Mod-High',unit:'per visit',rate:88.55,eligible:'LPC · LPC/LCDC'},
@@ -496,6 +506,11 @@ const STATE_PROGRAMS={
        {key:'99491',code:'99491',mod:'',desc:'Chronic Care Management 30+ min',unit:'per month',rate:64.68,eligible:'LPC · LPC/LCDC (CM may provide under supervision)'},
        {key:'99495',code:'99495',mod:'',desc:'Transitional Care Mgmt — Moderate Complexity (14 days)',unit:'per episode',rate:165.55,eligible:'LPC · LPC/LCDC'},
        {key:'99496',code:'99496',mod:'',desc:'Transitional Care Mgmt — High Complexity (7 days)',unit:'per episode',rate:213.29,eligible:'LPC · LPC/LCDC'},
+       {key:'G0019',code:'G0019',mod:'',desc:'Community Health Integration — first 30 min/month',unit:'30 min',rate:52.52,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'G0022',code:'G0022',mod:'',desc:'Community Health Integration — each additional 30 min',unit:'30 min',rate:52.52,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'G0023',code:'G0023',mod:'',desc:'Social Determinants of Health Risk Assessment',unit:'per assessment',rate:13.86,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'T1016',code:'T1016',mod:'',desc:'Case Management — per 15 min',unit:'15 min',rate:16.00,eligible:'CM · CHW (under LPC supervision)'},
+       {key:'T1017',code:'T1017',mod:'',desc:'Targeted Case Management — per 15 min',unit:'15 min',rate:16.00,eligible:'CM · CHW (under LPC supervision)'},
      ]},
   ],
 };
