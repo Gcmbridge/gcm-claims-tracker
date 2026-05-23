@@ -8,28 +8,24 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:#F4F3EF;color:#1A1A18;min-height:100vh;font-size:15px;-webkit-font-smoothing:antialiased}
-
-/* Auth */
 #auth-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#F4F3EF}
 .auth-card{background:#fff;border:1px solid #E2E0D8;border-radius:16px;padding:2.5rem;width:100%;max-width:380px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 .auth-logo{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
 .auth-icon{width:44px;height:44px;background:#0F6E56;border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:22px;font-weight:700}
-.auth-title{font-size:18px;font-weight:700;color:#1A1A18}
+.auth-title{font-size:18px;font-weight:700}
 .auth-sub{font-size:12px;color:#888;margin-top:2px}
-.auth-card h2{font-size:20px;font-weight:600;margin-bottom:6px;color:#1A1A18}
+.auth-card h2{font-size:20px;font-weight:600;margin-bottom:6px}
 .auth-card p{font-size:13px;color:#888;margin-bottom:1.5rem}
 .auth-input{width:100%;padding:12px 14px;border:1.5px solid #D4D2CA;border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;margin-bottom:12px;outline:none;background:#fff;color:#1A1A18}
 .auth-input:focus{border-color:#0F6E56}
 .auth-btn{width:100%;padding:13px;background:#0F6E56;color:white;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
 .auth-btn:hover{background:#1D9E75}
 .auth-error{font-size:13px;color:#A32D2D;margin-top:8px;display:none}
-
-/* App shell */
 #app{display:none;min-height:100vh}
 .header{background:#fff;border-bottom:1px solid #E2E0D8;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:62px;position:sticky;top:0;z-index:50}
 .header-left{display:flex;align-items:center;gap:12px}
 .hlogo{width:34px;height:34px;background:#0F6E56;border-radius:9px;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:700}
-.htitle{font-size:16px;font-weight:700;color:#1A1A18}
+.htitle{font-size:16px;font-weight:700}
 .hsub{font-size:11px;color:#999}
 .header-right{display:flex;align-items:center;gap:10px}
 .save-pill{font-size:12px;padding:4px 12px;border-radius:20px;background:#F1EFE8;color:#888;display:none;align-items:center;gap:5px;font-weight:500}
@@ -38,21 +34,14 @@ body{font-family:'DM Sans',sans-serif;background:#F4F3EF;color:#1A1A18;min-heigh
 .save-pill.saved{color:#3B6D11;background:#EAF3DE}
 .logout-btn{font-size:13px;padding:7px 16px;border:1px solid #D4D2CA;border-radius:8px;background:#fff;cursor:pointer;color:#666;font-family:'DM Sans',sans-serif}
 .logout-btn:hover{background:#F4F3EF}
-
 .main{padding:1.5rem;max-width:1200px;margin:0 auto}
-
-/* Stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
 .stat{background:#fff;border:1px solid #E2E0D8;border-radius:12px;padding:1rem 1.25rem}
 .stat-label{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
-.stat-value{font-size:21px;font-weight:700;color:#1A1A18}
-
-/* Tabs */
+.stat-value{font-size:21px;font-weight:700}
 .tabs{display:flex;gap:4px;margin-bottom:1.25rem;background:#E8E6E0;border-radius:10px;padding:4px;width:fit-content}
 .tab{font-size:13px;font-weight:600;padding:8px 20px;border-radius:7px;border:none;background:none;cursor:pointer;color:#888;font-family:'DM Sans',sans-serif;transition:all .15s}
 .tab.active{background:#fff;color:#1A1A18;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
-
-/* Toolbar */
 .toolbar{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
 .toolbar select,.toolbar input[type=month]{font-size:13px;padding:8px 12px;border:1.5px solid #D4D2CA;border-radius:8px;background:#fff;color:#1A1A18;font-family:'DM Sans',sans-serif;outline:none;height:38px}
 .toolbar select:focus{border-color:#0F6E56}
@@ -63,8 +52,6 @@ body{font-family:'DM Sans',sans-serif;background:#F4F3EF;color:#1A1A18;min-heigh
 .t-btn.export{color:#3B6D11;border-color:#C0DD97;background:#EAF3DE}
 .t-btn.export:hover{background:#d4eaaf}
 .ml-auto{margin-left:auto}
-
-/* Table card */
 .table-card{background:#fff;border:1px solid #E2E0D8;border-radius:14px;overflow:hidden}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:820px}
@@ -73,66 +60,67 @@ td{font-size:13px;color:#1A1A18;padding:12px 14px;border-bottom:1px solid #F0EEE
 tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:#FAFAF7}
 .warn-row td{background:#FFFDF5}
-.total-row td{font-weight:700;background:#F8F7F4;font-size:13px}
+.total-row td{font-weight:700;background:#F8F7F4}
 .code-tag{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;background:#F1EFE8;color:#444;padding:4px 8px;border-radius:5px;display:inline-block}
 .gcm-net{color:#0F6E56;font-weight:700}
-
-/* Status badges */
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
 .badge-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
-.badge.draft{background:#F1EFE8;color:#666}
-.badge.draft .badge-dot{background:#999}
-.badge.submitted{background:#E6F1FB;color:#185FA5}
-.badge.submitted .badge-dot{background:#185FA5}
-.badge.pending{background:#FAEEDA;color:#BA7517}
-.badge.pending .badge-dot{background:#BA7517}
-.badge.approved{background:#EAF3DE;color:#3B6D11}
-.badge.approved .badge-dot{background:#3B6D11}
-.badge.denied{background:#FCEBEB;color:#A32D2D}
-.badge.denied .badge-dot{background:#A32D2D}
-.badge.paid{background:#E1F5EE;color:#0F6E56}
-.badge.paid .badge-dot{background:#0F6E56}
-.badge.on-hold{background:#EEEDFE;color:#534AB7}
-.badge.on-hold .badge-dot{background:#534AB7}
-
-/* Actions */
+.badge.draft{background:#F1EFE8;color:#666}.badge.draft .badge-dot{background:#999}
+.badge.submitted{background:#E6F1FB;color:#185FA5}.badge.submitted .badge-dot{background:#185FA5}
+.badge.pending{background:#FAEEDA;color:#BA7517}.badge.pending .badge-dot{background:#BA7517}
+.badge.approved{background:#EAF3DE;color:#3B6D11}.badge.approved .badge-dot{background:#3B6D11}
+.badge.denied{background:#FCEBEB;color:#A32D2D}.badge.denied .badge-dot{background:#A32D2D}
+.badge.paid{background:#E1F5EE;color:#0F6E56}.badge.paid .badge-dot{background:#0F6E56}
+.badge.on-hold{background:#EEEDFE;color:#534AB7}.badge.on-hold .badge-dot{background:#534AB7}
 .actions{display:flex;gap:4px}
-.act{background:none;border:1px solid transparent;cursor:pointer;color:#999;padding:6px 8px;border-radius:7px;font-size:13px;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:4px;font-weight:500}
+.act{background:none;border:1px solid transparent;cursor:pointer;color:#999;padding:6px 10px;border-radius:7px;font-size:13px;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:4px;font-weight:500}
 .act:hover{background:#F4F3EF;color:#1A1A18;border-color:#E2E0D8}
 .act.danger:hover{color:#A32D2D;background:#FCEBEB;border-color:#F0B4B4}
 .flag-note{font-size:11px;color:#BA7517;margin-top:4px;display:flex;align-items:center;gap:4px;font-weight:500}
-
-/* Provider pay cards */
 .payroll-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .prov-card{background:#fff;border:1px solid #E2E0D8;border-radius:14px;padding:1.25rem}
 .prov-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
-.prov-name{font-size:15px;font-weight:700;color:#1A1A18}
+.prov-name{font-size:15px;font-weight:700}
 .prov-count{font-size:12px;color:#999;margin-top:2px}
 .ctag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
-.ctag-65{background:#E1F5EE;color:#0F6E56}
-.ctag-75{background:#E6F1FB;color:#185FA5}
-.ctag-100{background:#EAF3DE;color:#3B6D11}
+.ctag-low{background:#E1F5EE;color:#0F6E56}
+.ctag-mid{background:#E6F1FB;color:#185FA5}
+.ctag-full{background:#EAF3DE;color:#3B6D11}
 .prov-rows{border-top:1px solid #F0EEE8;padding-top:12px;display:grid;gap:8px}
 .prov-row{display:flex;justify-content:space-between;font-size:13px}
 .prov-row-label{color:#999;font-weight:500}
-.prov-row-val{font-weight:600;color:#1A1A18}
+.prov-row-val{font-weight:600}
 .prov-total{border-top:1px solid #F0EEE8;padding-top:8px;margin-top:2px}
 
-/* ===== MODAL ===== */
+/* Settings */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.settings-grid{grid-template-columns:1fr}}
+.settings-card{background:#fff;border:1px solid #E2E0D8;border-radius:14px;overflow:hidden}
+.settings-card-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid #F0EEE8;background:#F8F7F4}
+.settings-card-title{font-size:14px;font-weight:700;color:#1A1A18}
+.settings-card-body{padding:.75rem}
+.settings-item{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;border-radius:9px;margin-bottom:4px;background:#F8F7F4;border:1px solid #F0EEE8}
+.settings-item:last-child{margin-bottom:0}
+.settings-item-name{font-size:13px;font-weight:600;color:#1A1A18}
+.settings-item-sub{font-size:11px;color:#999;margin-top:2px}
+.settings-item-actions{display:flex;gap:6px}
+.s-act{background:none;border:1px solid #E2E0D8;cursor:pointer;color:#999;padding:5px 10px;border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500}
+.s-act:hover{background:#F4F3EF;color:#1A1A18}
+.s-act.danger:hover{color:#A32D2D;background:#FCEBEB;border-color:#F0B4B4}
+.empty-state{text-align:center;padding:2rem;color:#999;font-size:13px}
+
+/* Modal */
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;overflow-y:auto}
 .overlay.open{display:flex}
 .modal{background:#fff;border-radius:18px;border:1px solid #E2E0D8;padding:1.75rem;width:100%;max-width:560px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.modal.sm{max-width:400px}
 .modal h3{font-size:18px;font-weight:700;margin-bottom:1.5rem;color:#1A1A18}
 .modal-section{margin-bottom:1.25rem}
 .modal-section-label{font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
-
-/* Click-option buttons */
 .btn-grid{display:flex;flex-wrap:wrap;gap:8px}
-.opt-btn{padding:9px 16px;border:2px solid #E2E0D8;border-radius:10px;background:#fff;color:#666;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;line-height:1.2}
+.opt-btn{padding:9px 16px;border:2px solid #E2E0D8;border-radius:10px;background:#fff;color:#666;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;line-height:1.2;text-align:left}
 .opt-btn:hover{border-color:#0F6E56;color:#0F6E56;background:#F0FAF6}
 .opt-btn.selected{border-color:#0F6E56;background:#0F6E56;color:#fff}
-
-/* Status option buttons - colored */
 .opt-btn.s-draft.selected{border-color:#999;background:#F1EFE8;color:#555}
 .opt-btn.s-submitted.selected{border-color:#185FA5;background:#E6F1FB;color:#185FA5}
 .opt-btn.s-pending.selected{border-color:#BA7517;background:#FAEEDA;color:#BA7517}
@@ -140,8 +128,6 @@ tbody tr:hover td{background:#FAFAF7}
 .opt-btn.s-denied.selected{border-color:#A32D2D;background:#FCEBEB;color:#A32D2D}
 .opt-btn.s-paid.selected{border-color:#0F6E56;background:#E1F5EE;color:#0F6E56}
 .opt-btn.s-on-hold.selected{border-color:#534AB7;background:#EEEDFE;color:#534AB7}
-
-/* Regular form fields */
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem}
 .fg{display:flex;flex-direction:column;gap:6px}
 .fg.full{grid-column:1/-1}
@@ -150,14 +136,11 @@ tbody tr:hover td{background:#FAFAF7}
 .fg input:focus,.fg select:focus{border-color:#0F6E56}
 .fg input[readonly]{background:#F8F7F4;color:#888;cursor:default}
 .hint{font-size:11px;color:#999;margin-top:3px}
-
 .modal-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid #F0EEE8}
 .btn-cancel{font-size:14px;padding:11px 20px;border:2px solid #E2E0D8;border-radius:10px;background:#fff;color:#666;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600}
 .btn-cancel:hover{background:#F4F3EF}
 .btn-save{font-size:14px;font-weight:700;padding:11px 24px;border:none;border-radius:10px;background:#0F6E56;color:white;cursor:pointer;font-family:'DM Sans',sans-serif}
 .btn-save:hover{background:#1D9E75}
-
-/* Export modal */
 .export-steps{font-size:13px;color:#666;background:#F8F7F4;padding:12px 16px;border-radius:10px;margin-bottom:1rem;line-height:1.7;border:1px solid #E8E6E0}
 .scope-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
 .scope-btn{font-size:13px;font-weight:600;padding:7px 16px;border:2px solid #E2E0D8;border-radius:20px;background:#fff;color:#666;cursor:pointer;font-family:'DM Sans',sans-serif}
@@ -168,13 +151,10 @@ tbody tr:hover td{background:#FAFAF7}
 .copy-btn:hover{background:#F4F3EF}
 .copy-ok{font-size:13px;color:#3B6D11;font-weight:600;display:none}
 .copy-ok.show{display:block}
-
 @media(max-width:600px){
-  .main{padding:1rem}
-  .header{padding:0 1rem}
+  .main{padding:1rem}.header{padding:0 1rem}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .form-row{grid-template-columns:1fr}
-  .fg.full{grid-column:1}
+  .form-row{grid-template-columns:1fr}.fg.full{grid-column:1}
 }
 </style>
 </head>
@@ -184,10 +164,7 @@ tbody tr:hover td{background:#FAFAF7}
   <div class="auth-card">
     <div class="auth-logo">
       <div class="auth-icon">G</div>
-      <div>
-        <div class="auth-title">GCM Claims</div>
-        <div class="auth-sub">Guided Care Management, PLLC</div>
-      </div>
+      <div><div class="auth-title">GCM Claims</div><div class="auth-sub">Guided Care Management, PLLC</div></div>
     </div>
     <h2>Team sign in</h2>
     <p>Enter your access code to continue.</p>
@@ -201,10 +178,7 @@ tbody tr:hover td{background:#FAFAF7}
   <header class="header">
     <div class="header-left">
       <div class="hlogo">G</div>
-      <div>
-        <div class="htitle">Claims Tracker</div>
-        <div class="hsub">Guided Care Management, PLLC</div>
-      </div>
+      <div><div class="htitle">Claims Tracker</div><div class="hsub">Guided Care Management, PLLC</div></div>
     </div>
     <div class="header-right">
       <span class="save-pill" id="save-pill"><span id="save-text">Saved</span></span>
@@ -218,8 +192,10 @@ tbody tr:hover td{background:#FAFAF7}
     <div class="tabs">
       <button class="tab active" onclick="switchTab('claims',this)">Claims</button>
       <button class="tab" onclick="switchTab('payroll',this)">Provider Pay</button>
+      <button class="tab" onclick="switchTab('settings',this)">&#9881; Manage</button>
     </div>
 
+    <!-- Claims -->
     <div id="view-claims">
       <div class="toolbar">
         <select id="filterClient" onchange="render()"><option value="">All clients</option></select>
@@ -251,18 +227,40 @@ tbody tr:hover td{background:#FAFAF7}
       </div>
     </div>
 
+    <!-- Provider Pay -->
     <div id="view-payroll" style="display:none">
       <div class="payroll-grid" id="payroll-content"></div>
+    </div>
+
+    <!-- Settings -->
+    <div id="view-settings" style="display:none">
+      <div class="settings-grid">
+        <!-- Providers -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <div class="settings-card-title">&#128100; Providers</div>
+            <button class="t-btn primary" style="height:32px;font-size:12px;padding:6px 14px" onclick="openProviderModal()">+ Add Provider</button>
+          </div>
+          <div class="settings-card-body" id="providers-list"></div>
+        </div>
+        <!-- Clients -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <div class="settings-card-title">&#128101; Clients</div>
+            <button class="t-btn primary" style="height:32px;font-size:12px;padding:6px 14px" onclick="openClientModal()">+ Add Client</button>
+          </div>
+          <div class="settings-card-body" id="clients-list"></div>
+        </div>
+      </div>
     </div>
   </main>
 </div>
 
-<!-- Add/Edit Modal -->
+<!-- Claim Modal -->
 <div class="overlay" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal" onclick="event.stopPropagation()">
     <h3 id="modal-title">Add Claim</h3>
 
-    <!-- Status -->
     <div class="modal-section">
       <div class="modal-section-label">Claim Status</div>
       <div class="btn-grid" id="status-btns">
@@ -276,7 +274,16 @@ tbody tr:hover td{background:#FAFAF7}
       </div>
     </div>
 
-    <!-- Code -->
+    <div class="modal-section">
+      <div class="modal-section-label">Client</div>
+      <div class="btn-grid" id="client-btns"></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Provider</div>
+      <div class="btn-grid" id="provider-btns"></div>
+    </div>
+
     <div class="modal-section">
       <div class="modal-section-label">Billing Code</div>
       <div class="btn-grid" id="code-btns">
@@ -288,7 +295,6 @@ tbody tr:hover td{background:#FAFAF7}
       </div>
     </div>
 
-    <!-- Payer -->
     <div class="modal-section">
       <div class="modal-section-label">Payer</div>
       <div class="btn-grid" id="payer-btns">
@@ -300,7 +306,6 @@ tbody tr:hover td{background:#FAFAF7}
       </div>
     </div>
 
-    <!-- Rate Tier -->
     <div class="modal-section">
       <div class="modal-section-label">Rate Tier</div>
       <div class="btn-grid" id="tier-btns">
@@ -310,22 +315,18 @@ tbody tr:hover td{background:#FAFAF7}
       </div>
     </div>
 
-    <!-- Provider Pay -->
     <div class="modal-section">
       <div class="modal-section-label">Provider Pay Rate</div>
       <div class="btn-grid" id="provrate-btns">
-        <button class="opt-btn" onclick="selectOpt('provrate','0.65',this);calcPP()">65% — April Davis</button>
+        <button class="opt-btn" onclick="selectOpt('provrate','0.65',this);calcPP()">65% — Contract</button>
         <button class="opt-btn" onclick="selectOpt('provrate','0.75',this);calcPP()">75% — Standard CM</button>
         <button class="opt-btn" onclick="selectOpt('provrate','1.00',this);calcPP()">100% — Full Amount</button>
       </div>
     </div>
 
-    <!-- Text fields -->
     <div class="form-row">
       <div class="fg"><label>Date of Service</label><input type="date" id="f-dos"></div>
       <div class="fg"><label>Units</label><input type="number" id="f-units" min="1" value="1" oninput="autoRate()"></div>
-      <div class="fg full"><label>Client Name</label><input type="text" id="f-client" placeholder="Full name"></div>
-      <div class="fg full"><label>Provider Name</label><input type="text" id="f-provider" placeholder="Name and credential" oninput="autoProvRate()"></div>
       <div class="fg"><label>Billed Amount ($)</label><input type="number" id="f-amount" step="0.01" placeholder="0.00" oninput="calcPP()"></div>
       <div class="fg"><label>Provider Pay ($)</label><input type="number" id="f-provpay" step="0.01" readonly><div class="hint">Auto-calculated</div></div>
       <div class="fg"><label>Start Time</label><input type="time" id="f-start"></div>
@@ -340,13 +341,61 @@ tbody tr:hover td{background:#FAFAF7}
   </div>
 </div>
 
+<!-- Add Provider Modal -->
+<div class="overlay" id="provider-modal" onclick="if(event.target===this)closeProviderModal()">
+  <div class="modal sm" onclick="event.stopPropagation()">
+    <h3 id="prov-modal-title">Add Provider</h3>
+    <div class="form-row" style="grid-template-columns:1fr">
+      <div class="fg"><label>Provider Full Name</label><input type="text" id="pf-name" placeholder="e.g. April Davis, LPC"></div>
+      <div class="fg"><label>Credential / Role</label><input type="text" id="pf-role" placeholder="e.g. LPC, Case Manager, CM"></div>
+      <div class="fg"><label>Contract Pay Rate</label>
+        <div class="btn-grid" id="pf-rate-btns" style="margin-top:4px">
+          <button class="opt-btn" onclick="selectProvRate('0.65',this)">65%</button>
+          <button class="opt-btn" onclick="selectProvRate('0.70',this)">70%</button>
+          <button class="opt-btn" onclick="selectProvRate('0.75',this)">75%</button>
+          <button class="opt-btn" onclick="selectProvRate('0.80',this)">80%</button>
+          <button class="opt-btn" onclick="selectProvRate('0.85',this)">85%</button>
+          <button class="opt-btn" onclick="selectProvRate('1.00',this)">100%</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeProviderModal()">Cancel</button>
+      <button class="btn-save" onclick="saveProvider()">Save Provider</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Client Modal -->
+<div class="overlay" id="client-modal" onclick="if(event.target===this)closeClientModal()">
+  <div class="modal sm" onclick="event.stopPropagation()">
+    <h3 id="client-modal-title">Add Client</h3>
+    <div class="form-row" style="grid-template-columns:1fr">
+      <div class="fg"><label>Client Full Name</label><input type="text" id="cf-name" placeholder="First Last"></div>
+      <div class="fg"><label>Date of Birth</label><input type="date" id="cf-dob"></div>
+      <div class="fg"><label>Payer / Insurance</label>
+        <div class="btn-grid" id="cf-payer-btns" style="margin-top:4px">
+          <button class="opt-btn" onclick="selectClientPayer('Curative',this)">Curative</button>
+          <button class="opt-btn" onclick="selectClientPayer('TX Medicaid FFS',this)">TX Medicaid FFS</button>
+          <button class="opt-btn" onclick="selectClientPayer('AHCCCS',this)">AHCCCS</button>
+          <button class="opt-btn" onclick="selectClientPayer('Commercial',this)">Commercial</button>
+          <button class="opt-btn" onclick="selectClientPayer('Self-pay',this)">Self-pay</button>
+        </div>
+      </div>
+      <div class="fg"><label>Notes</label><input type="text" id="cf-notes" placeholder="Optional"></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeClientModal()">Cancel</button>
+      <button class="btn-save" onclick="saveClient()">Save Client</button>
+    </div>
+  </div>
+</div>
+
 <!-- Export Modal -->
 <div class="overlay" id="export-modal" onclick="if(event.target===this)closeExport()">
   <div class="modal" onclick="event.stopPropagation()" style="max-width:560px">
     <h3>Export for Excel</h3>
-    <div class="export-steps">
-      1. Choose a scope below &nbsp;&middot;&nbsp; 2. Click <strong>Copy to clipboard</strong> &nbsp;&middot;&nbsp; 3. Open Excel &rarr; new sheet &rarr; click cell A1 &rarr; press <strong>Ctrl+V</strong>
-    </div>
+    <div class="export-steps">1. Choose a scope &nbsp;&middot;&nbsp; 2. Click <strong>Copy to clipboard</strong> &nbsp;&middot;&nbsp; 3. Open Excel &rarr; new sheet &rarr; cell A1 &rarr; <strong>Ctrl+V</strong></div>
     <div class="scope-row">
       <button class="scope-btn active" onclick="setScope('all',this)">All Claims</button>
       <button class="scope-btn" onclick="setScope('filtered',this)">Current View</button>
@@ -367,76 +416,79 @@ tbody tr:hover td{background:#FAFAF7}
 const ACCESS_CODE='GCM2026';
 const STORAGE_KEY='gcm-claims-data';
 const RATES={H2015:{75:20.21,85:22.91,100:26.95},'90791':{75:131.53,85:149.06,100:175.37},'90837':{75:116.30,85:131.81,100:155.07},'96127':{75:3.61,85:4.09,100:4.81},'96156':{75:75.68,85:85.77,100:100.91}};
-const SEED=[
+
+const SEED_PROVIDERS=[
+  {id:'p1',name:'Alexandria Parks, CM',role:'Case Manager',rate:0.75},
+  {id:'p2',name:'April Davis, LPC',role:'LPC',rate:0.65},
+  {id:'p3',name:'Ty Parks, CM',role:'Case Manager',rate:0.75},
+];
+const SEED_CLIENTS=[
+  {id:'c1',name:'Tiffany Oneal',dob:'1991-06-30',payer:'Curative',notes:''},
+];
+const SEED_CLAIMS=[
   {id:1,dos:'2026-05-08',client:'Tiffany Oneal',provider:'Alexandria Parks, CM',code:'H2015',units:4,tier:'75%',amount:80.84,provRate:0.75,payer:'Curative',status:'Draft',start:'11:00',end:'12:00',notes:'Verify CM credentialing with Curative before submit'},
   {id:2,dos:'2026-05-08',client:'Tiffany Oneal',provider:'April Davis, LPC',code:'90791',units:1,tier:'75%',amount:131.53,provRate:0.65,payer:'Curative',status:'Draft',start:'17:30',end:'18:30',notes:'Add medications to clinical note before submit'},
   {id:3,dos:'2026-05-08',client:'Tiffany Oneal',provider:'April Davis, LPC',code:'96127',units:1,tier:'75%',amount:3.61,provRate:1.00,payer:'Curative',status:'Draft',start:'17:30',end:'18:30',notes:'ACE score=6 documented — full amount to provider'},
   {id:4,dos:'2026-05-21',client:'Tiffany Oneal',provider:'Alexandria Parks, CM',code:'H2015',units:4,tier:'75%',amount:80.84,provRate:0.75,payer:'Curative',status:'Draft',start:'13:00',end:'14:00',notes:'Care team coordination — video w/ April Davis LPC & Ty Parks CS'},
 ];
 
-let claims=[],editId=null,nextId=200,currentScope='all';
-const formState={status:'Draft',code:'H2015',payer:'Curative',tier:'0.75',provrate:'0.75'};
+let claims=[],providers=[],clients=[],editId=null,nextId=200,nextPId=100,nextCId=100,currentScope='all';
+const fs={status:'Draft',code:'H2015',payer:'Curative',tier:'0.75',provrate:'0.75',provider:'',client:''};
+let editProvId=null,editClientId=null,newProvRate='0.75',newClientPayer='Curative';
 
 function checkPw(){
   const v=document.getElementById('pw-input').value.trim();
-  if(v===ACCESS_CODE){
-    sessionStorage.setItem('gcm-auth','1');
-    document.getElementById('auth-screen').style.display='none';
-    document.getElementById('app').style.display='block';
-    loadClaims();
-  }else{
-    document.getElementById('auth-error').style.display='block';
-    document.getElementById('pw-input').value='';
-  }
+  if(v===ACCESS_CODE){sessionStorage.setItem('gcm-auth','1');document.getElementById('auth-screen').style.display='none';document.getElementById('app').style.display='block';loadAll();}
+  else{document.getElementById('auth-error').style.display='block';document.getElementById('pw-input').value='';}
 }
 document.getElementById('pw-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkPw();});
+function logout(){sessionStorage.removeItem('gcm-auth');document.getElementById('app').style.display='none';document.getElementById('auth-screen').style.display='flex';document.getElementById('pw-input').value='';}
 
-function logout(){
-  sessionStorage.removeItem('gcm-auth');
-  document.getElementById('app').style.display='none';
-  document.getElementById('auth-screen').style.display='flex';
-  document.getElementById('pw-input').value='';
-}
-
-function loadClaims(){
-  try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));claims=d.claims||JSON.parse(JSON.stringify(SEED));nextId=d.nextId||200;}
-  catch(e){claims=JSON.parse(JSON.stringify(SEED));nextId=200;}
-  render();renderPayroll();
+function loadAll(){
+  try{
+    const d=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    claims=d.claims||JSON.parse(JSON.stringify(SEED_CLAIMS));
+    providers=d.providers||JSON.parse(JSON.stringify(SEED_PROVIDERS));
+    clients=d.clients||JSON.parse(JSON.stringify(SEED_CLIENTS));
+    nextId=d.nextId||200;nextPId=d.nextPId||100;nextCId=d.nextCId||100;
+  }catch(e){
+    claims=JSON.parse(JSON.stringify(SEED_CLAIMS));
+    providers=JSON.parse(JSON.stringify(SEED_PROVIDERS));
+    clients=JSON.parse(JSON.stringify(SEED_CLIENTS));
+    nextId=200;nextPId=100;nextCId=100;
+  }
+  render();renderPayroll();renderSettings();
 }
 function persist(){
   showPill('saving','Saving...');
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({claims,nextId}));showPill('saved','&#10003; Saved');setTimeout(hidePill,2500);}
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({claims,providers,clients,nextId,nextPId,nextCId}));showPill('saved','&#10003; Saved');setTimeout(hidePill,2500);}
   catch(e){showPill('saving','Save failed');setTimeout(hidePill,3000);}
 }
 function showPill(t,txt){const p=document.getElementById('save-pill');p.className='save-pill show '+t;document.getElementById('save-text').innerHTML=txt;}
 function hidePill(){document.getElementById('save-pill').className='save-pill';}
-
 function fmt(n){return '$'+Number(n).toFixed(2);}
 function fmtDate(d){if(!d)return '';const[y,m,day]=d.split('-');return m+'/'+day+'/'+y;}
 function pp(c){return Number(c.amount)*Number(c.provRate||0.75);}
 function gn(c){return Number(c.amount)-pp(c);}
-
-function statusBadge(s){
-  const key=s.toLowerCase().replace(' ','-');
-  return `<span class="badge ${key}"><span class="badge-dot"></span>${s}</span>`;
-}
+function statusBadge(s){const k=s.toLowerCase().replace(' ','-');return `<span class="badge ${k}"><span class="badge-dot"></span>${s}</span>`;}
 
 function switchTab(tab,btn){
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
   document.getElementById('view-claims').style.display=tab==='claims'?'block':'none';
   document.getElementById('view-payroll').style.display=tab==='payroll'?'block':'none';
+  document.getElementById('view-settings').style.display=tab==='settings'?'block':'none';
   if(tab==='payroll')renderPayroll();
+  if(tab==='settings')renderSettings();
 }
 
 function getFiltered(){
   const fc=document.getElementById('filterClient').value;
-  const fs=document.getElementById('filterStatus').value;
+  const fst=document.getElementById('filterStatus').value;
   const fp=document.getElementById('filterProvider').value;
   const fm=document.getElementById('filterMonth').value;
   return claims.filter(c=>{
     if(fc&&c.client!==fc)return false;
-    if(fs&&c.status!==fs)return false;
+    if(fst&&c.status!==fst)return false;
     if(fp&&c.provider!==fp)return false;
     if(fm&&!c.dos.startsWith(fm))return false;
     return true;
@@ -445,20 +497,18 @@ function getFiltered(){
 
 function render(){
   const f=getFiltered();
-  const clients=[...new Set(claims.map(c=>c.client))];
-  const providers=[...new Set(claims.map(c=>c.provider))];
+  const allClients=[...new Set(claims.map(c=>c.client))];
+  const allProvs=[...new Set(claims.map(c=>c.provider))];
   const cs=document.getElementById('filterClient');const cv=cs.value;
-  cs.innerHTML='<option value="">All clients</option>'+clients.map(p=>`<option ${p===cv?'selected':''}>${p}</option>`).join('');
+  cs.innerHTML='<option value="">All clients</option>'+allClients.map(p=>`<option ${p===cv?'selected':''}>${p}</option>`).join('');
   const ps=document.getElementById('filterProvider');const pv=ps.value;
-  ps.innerHTML='<option value="">All providers</option>'+providers.map(p=>`<option ${p===pv?'selected':''}>${p}</option>`).join('');
-
+  ps.innerHTML='<option value="">All providers</option>'+allProvs.map(p=>`<option ${p===pv?'selected':''}>${p}</option>`).join('');
   const total=f.reduce((a,c)=>a+Number(c.amount),0);
   const totalPP=f.reduce((a,c)=>a+pp(c),0);
   const totalGN=f.reduce((a,c)=>a+gn(c),0);
   const paid=f.filter(c=>c.status==='Paid').reduce((a,c)=>a+Number(c.amount),0);
   const pipeline=f.filter(c=>['Submitted','Pending','Approved'].includes(c.status)).reduce((a,c)=>a+Number(c.amount),0);
   const drafts=f.filter(c=>c.status==='Draft').length;
-
   document.getElementById('stats').innerHTML=`
     <div class="stat"><div class="stat-label">Total Billed</div><div class="stat-value">${fmt(total)}</div></div>
     <div class="stat"><div class="stat-label">Provider Pay</div><div class="stat-value" style="color:#BA7517">${fmt(totalPP)}</div></div>
@@ -467,12 +517,10 @@ function render(){
     <div class="stat"><div class="stat-label">In Pipeline</div><div class="stat-value">${fmt(pipeline)}</div></div>
     <div class="stat"><div class="stat-label">Draft Claims</div><div class="stat-value">${drafts}</div></div>
   `;
-
   let rows='';
   f.forEach(c=>{
     const warn=c.notes&&c.notes.length>0;
-    const cpay=pp(c);const cnet=gn(c);
-    const pctLabel=Math.round(Number(c.provRate||0.75)*100)+'%';
+    const cpay=pp(c);const cnet=gn(c);const pctLabel=Math.round(Number(c.provRate||0.75)*100)+'%';
     rows+=`<tr class="${warn?'warn-row':''}">
       <td style="white-space:nowrap">${fmtDate(c.dos)}</td>
       <td style="font-size:12px">${c.client}</td>
@@ -496,10 +544,7 @@ function render(){
   if(f.length>1){
     const tot=f.reduce((a,c)=>a+Number(c.amount),0);
     const tp=f.reduce((a,c)=>a+pp(c),0);const tn=f.reduce((a,c)=>a+gn(c),0);
-    rows+=`<tr class="total-row">
-      <td colspan="5" style="text-align:right;color:#999">Total (${f.length} claims)</td>
-      <td>${fmt(tot)}</td><td>${fmt(tp)}</td><td style="color:#0F6E56">${fmt(tn)}</td><td colspan="3"></td>
-    </tr>`;
+    rows+=`<tr class="total-row"><td colspan="5" style="text-align:right;color:#999">Total (${f.length} claims)</td><td>${fmt(tot)}</td><td>${fmt(tp)}</td><td style="color:#0F6E56">${fmt(tn)}</td><td colspan="3"></td></tr>`;
   }
   document.getElementById('tbody').innerHTML=rows||`<tr><td colspan="11" style="text-align:center;color:#999;padding:3rem;font-size:14px">No claims match this filter.</td></tr>`;
 }
@@ -513,11 +558,11 @@ function renderPayroll(){
   let html='<div class="payroll-grid">';
   Object.entries(by).forEach(([name,d])=>{
     const pct=Math.round(d.rate*100);
-    const tagClass=pct===65?'ctag-65':pct===100?'ctag-100':'ctag-75';
+    const tc=pct<=65?'ctag-low':pct>=100?'ctag-full':'ctag-mid';
     html+=`<div class="prov-card">
       <div class="prov-header">
         <div><div class="prov-name">${name}</div><div class="prov-count">${d.count} claim${d.count!==1?'s':''}</div></div>
-        <span class="ctag ${tagClass}">${pct}% contract</span>
+        <span class="ctag ${tc}">${pct}% contract</span>
       </div>
       <div class="prov-rows">
         <div class="prov-row"><span class="prov-row-label">Total billed</span><span class="prov-row-val">${fmt(d.billed)}</span></div>
@@ -526,122 +571,210 @@ function renderPayroll(){
       </div>
     </div>`;
   });
-  html+='</div>';
-  document.getElementById('payroll-content').innerHTML=html;
+  document.getElementById('payroll-content').innerHTML=html+'</div>';
 }
 
+function renderSettings(){
+  const pl=document.getElementById('providers-list');
+  pl.innerHTML=providers.length?providers.map(p=>`
+    <div class="settings-item">
+      <div><div class="settings-item-name">${p.name}</div><div class="settings-item-sub">${p.role} &middot; ${Math.round(p.rate*100)}% contract rate</div></div>
+      <div class="settings-item-actions">
+        <button class="s-act" onclick="editProviderModal('${p.id}')">Edit</button>
+        <button class="s-act danger" onclick="deleteProvider('${p.id}')">Remove</button>
+      </div>
+    </div>`).join(''):`<div class="empty-state">No providers yet. Click + Add Provider to get started.</div>`;
+
+  const cl=document.getElementById('clients-list');
+  cl.innerHTML=clients.length?clients.map(c=>`
+    <div class="settings-item">
+      <div><div class="settings-item-name">${c.name}</div><div class="settings-item-sub">${c.payer||'No payer set'}${c.dob?' &middot; DOB: '+fmtDate(c.dob):''}</div></div>
+      <div class="settings-item-actions">
+        <button class="s-act" onclick="editClientModal('${c.id}')">Edit</button>
+        <button class="s-act danger" onclick="deleteClient('${c.id}')">Remove</button>
+      </div>
+    </div>`).join(''):`<div class="empty-state">No clients yet. Click + Add Client to get started.</div>`;
+}
+
+/* Claim modal */
+function buildClientBtns(){
+  const container=document.getElementById('client-btns');
+  container.innerHTML=clients.length
+    ?clients.map(c=>`<button class="opt-btn" onclick="selectClientOpt('${c.name}',this)">${c.name}</button>`).join('')
+    :'<span style="font-size:13px;color:#999">No clients yet — add one in Manage tab first.</span>';
+}
+function buildProviderBtns(){
+  const container=document.getElementById('provider-btns');
+  container.innerHTML=providers.length
+    ?providers.map(p=>`<button class="opt-btn" onclick="selectProviderOpt('${p.name}','${p.rate}',this)">${p.name}<br><span style="font-size:11px;font-weight:400">${p.role} &middot; ${Math.round(p.rate*100)}%</span></button>`).join('')
+    :'<span style="font-size:13px;color:#999">No providers yet — add one in Manage tab first.</span>';
+}
+
+function selectClientOpt(name,btn){
+  fs.client=name;
+  document.getElementById('client-btns').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+function selectProviderOpt(name,rate,btn){
+  fs.provider=name;
+  fs.provrate=String(rate);
+  document.getElementById('provider-btns').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  highlightGroup('provrate-btns',String(rate));
+  calcPP();
+}
 function selectOpt(field,value,btn){
-  formState[field]=value;
+  fs[field]=value;
   const container=btn.closest('.btn-grid');
   container.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected');
 }
-
-function resetForm(){
-  Object.assign(formState,{status:'Draft',code:'H2015',payer:'Curative',tier:'0.75',provrate:'0.75'});
-  ['f-dos','f-client','f-provider','f-amount','f-start','f-end','f-notes','f-provpay'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('f-units').value=1;
-  highlightFormState();
-}
-
-function highlightFormState(){
-  ['status','code','payer','tier','provrate'].forEach(field=>{
-    const val=formState[field];
-    const section=document.getElementById(field+'-btns');
-    if(!section)return;
-    section.querySelectorAll('.opt-btn').forEach(b=>{
-      const matches=b.onclick&&b.onclick.toString().includes(`'${val}'`)||b.textContent.includes(val);
-      b.classList.toggle('selected',false);
-    });
-    section.querySelectorAll('.opt-btn').forEach(b=>{
-      if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes(`'${val}'`)){b.classList.add('selected');}
-    });
+function highlightGroup(groupId,value){
+  const g=document.getElementById(groupId);if(!g)return;
+  g.querySelectorAll('.opt-btn').forEach(b=>{
+    b.classList.toggle('selected',b.getAttribute('onclick')&&b.getAttribute('onclick').includes(`'${value}'`));
   });
 }
-
-function autoProvRate(){
-  const name=document.getElementById('f-provider').value.toLowerCase();
-  if(name.includes('april davis')){
-    formState.provrate='0.65';
-  }else{
-    formState.provrate='0.75';
-  }
-  highlightFormState();calcPP();
+function resetFormState(){
+  Object.assign(fs,{status:'Draft',code:'H2015',payer:'Curative',tier:'0.75',provrate:'0.75',provider:'',client:''});
+  ['f-dos','f-units','f-amount','f-start','f-end','f-notes','f-provpay'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-units').value=1;
+  highlightGroup('status-btns','Draft');
+  highlightGroup('code-btns','H2015');
+  highlightGroup('payer-btns','Curative');
+  highlightGroup('tier-btns','0.75');
+  highlightGroup('provrate-btns','0.75');
+  document.getElementById('client-btns').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('provider-btns').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
 }
-
 function autoRate(){
-  const code=formState.code;
-  const tier=parseFloat(formState.tier);
-  const units=parseInt(document.getElementById('f-units').value)||1;
+  const code=fs.code;const tier=parseFloat(fs.tier);const units=parseInt(document.getElementById('f-units').value)||1;
   const tierKey=tier===0.75?75:tier===0.85?85:100;
   if(RATES[code]){document.getElementById('f-amount').value=(RATES[code][tierKey]*units).toFixed(2);calcPP();}
 }
-
 function calcPP(){
   const amt=parseFloat(document.getElementById('f-amount').value)||0;
-  const rate=parseFloat(formState.provrate)||0.75;
+  const rate=parseFloat(fs.provrate)||0.75;
   document.getElementById('f-provpay').value=(amt*rate).toFixed(2);
 }
-
 function openModal(){
-  editId=null;
-  document.getElementById('modal-title').textContent='Add Claim';
-  resetForm();
+  editId=null;document.getElementById('modal-title').textContent='Add Claim';
+  buildClientBtns();buildProviderBtns();resetFormState();
   document.getElementById('modal').classList.add('open');
 }
-
 function editClaim(id){
   const c=claims.find(x=>x.id===id);if(!c)return;
-  editId=id;
-  document.getElementById('modal-title').textContent='Edit Claim';
-  formState.status=c.status;
-  formState.code=c.code;
-  formState.payer=c.payer;
-  formState.tier=c.tier==='75%'?'0.75':c.tier==='85%'?'0.85':'1.00';
-  formState.provrate=String(c.provRate||0.75);
+  editId=id;document.getElementById('modal-title').textContent='Edit Claim';
+  buildClientBtns();buildProviderBtns();
+  Object.assign(fs,{status:c.status,code:c.code,payer:c.payer,tier:c.tier==='75%'?'0.75':c.tier==='85%'?'0.85':'1.00',provrate:String(c.provRate||0.75),provider:c.provider,client:c.client});
   document.getElementById('f-dos').value=c.dos;
-  document.getElementById('f-client').value=c.client;
-  document.getElementById('f-provider').value=c.provider;
   document.getElementById('f-units').value=c.units;
   document.getElementById('f-amount').value=c.amount;
   document.getElementById('f-provpay').value=pp(c).toFixed(2);
   document.getElementById('f-start').value=c.start||'';
   document.getElementById('f-end').value=c.end||'';
   document.getElementById('f-notes').value=c.notes||'';
-  highlightFormState();
+  ['status','code','payer','tier','provrate'].forEach(f2=>highlightGroup(f2+'-btns',fs[f2]));
+  document.getElementById('client-btns').querySelectorAll('.opt-btn').forEach(b=>{if(b.textContent.trim().startsWith(c.client))b.classList.add('selected');});
+  document.getElementById('provider-btns').querySelectorAll('.opt-btn').forEach(b=>{if(b.textContent.trim().startsWith(c.provider))b.classList.add('selected');});
   document.getElementById('modal').classList.add('open');
 }
-
 function closeModal(){document.getElementById('modal').classList.remove('open');}
-
 function saveClaim(){
-  const tierVal=parseFloat(formState.tier);
+  const tierVal=parseFloat(fs.tier);
   const claim={
     id:editId||nextId++,
     dos:document.getElementById('f-dos').value,
-    client:document.getElementById('f-client').value,
-    provider:document.getElementById('f-provider').value,
-    code:formState.code,
-    units:parseInt(document.getElementById('f-units').value)||1,
+    client:fs.client||document.getElementById('f-client-text')?.value||'',
+    provider:fs.provider||'',
+    code:fs.code,units:parseInt(document.getElementById('f-units').value)||1,
     tier:tierVal===0.75?'75%':tierVal===0.85?'85%':'100%',
     amount:parseFloat(document.getElementById('f-amount').value)||0,
-    provRate:parseFloat(formState.provrate)||0.75,
-    payer:formState.payer,
-    status:formState.status,
+    provRate:parseFloat(fs.provrate)||0.75,
+    payer:fs.payer,status:fs.status,
     start:document.getElementById('f-start').value,
     end:document.getElementById('f-end').value,
     notes:document.getElementById('f-notes').value,
   };
-  if(editId){claims=claims.map(c=>c.id===editId?claim:c);}
-  else{claims.push(claim);}
+  if(editId){claims=claims.map(c=>c.id===editId?claim:c);}else{claims.push(claim);}
   closeModal();render();renderPayroll();persist();
 }
+function deleteClaim(id){if(!confirm('Delete this claim?'))return;claims=claims.filter(c=>c.id!==id);render();renderPayroll();persist();}
 
-function deleteClaim(id){
-  if(!confirm('Delete this claim?'))return;
-  claims=claims.filter(c=>c.id!==id);render();renderPayroll();persist();
+/* Provider modal */
+function selectProvRate(val,btn){
+  newProvRate=val;
+  document.getElementById('pf-rate-btns').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
 }
+function openProviderModal(){
+  editProvId=null;newProvRate='0.75';
+  document.getElementById('prov-modal-title').textContent='Add Provider';
+  document.getElementById('pf-name').value='';
+  document.getElementById('pf-role').value='';
+  document.getElementById('pf-rate-btns').querySelectorAll('.opt-btn').forEach((b,i)=>b.classList.toggle('selected',i===2));
+  document.getElementById('provider-modal').classList.add('open');
+}
+function editProviderModal(id){
+  const p=providers.find(x=>x.id===id);if(!p)return;
+  editProvId=id;newProvRate=String(p.rate);
+  document.getElementById('prov-modal-title').textContent='Edit Provider';
+  document.getElementById('pf-name').value=p.name;
+  document.getElementById('pf-role').value=p.role;
+  document.getElementById('pf-rate-btns').querySelectorAll('.opt-btn').forEach(b=>{
+    b.classList.toggle('selected',b.getAttribute('onclick')&&b.getAttribute('onclick').includes(`'${p.rate}'`));
+  });
+  document.getElementById('provider-modal').classList.add('open');
+}
+function closeProviderModal(){document.getElementById('provider-modal').classList.remove('open');}
+function saveProvider(){
+  const name=document.getElementById('pf-name').value.trim();
+  const role=document.getElementById('pf-role').value.trim();
+  if(!name)return alert('Please enter a provider name.');
+  const prov={id:editProvId||'p'+nextPId++,name,role,rate:parseFloat(newProvRate)||0.75};
+  if(editProvId){providers=providers.map(p=>p.id===editProvId?prov:p);}else{providers.push(prov);}
+  closeProviderModal();renderSettings();persist();
+}
+function deleteProvider(id){if(!confirm('Remove this provider?'))return;providers=providers.filter(p=>p.id!==id);renderSettings();persist();}
 
+/* Client modal */
+function selectClientPayer(val,btn){
+  newClientPayer=val;
+  document.getElementById('cf-payer-btns').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+function openClientModal(){
+  editClientId=null;newClientPayer='Curative';
+  document.getElementById('client-modal-title').textContent='Add Client';
+  document.getElementById('cf-name').value='';
+  document.getElementById('cf-dob').value='';
+  document.getElementById('cf-notes').value='';
+  document.getElementById('cf-payer-btns').querySelectorAll('.opt-btn').forEach((b,i)=>b.classList.toggle('selected',i===0));
+  document.getElementById('client-modal').classList.add('open');
+}
+function editClientModal(id){
+  const c=clients.find(x=>x.id===id);if(!c)return;
+  editClientId=id;newClientPayer=c.payer||'Curative';
+  document.getElementById('client-modal-title').textContent='Edit Client';
+  document.getElementById('cf-name').value=c.name;
+  document.getElementById('cf-dob').value=c.dob||'';
+  document.getElementById('cf-notes').value=c.notes||'';
+  document.getElementById('cf-payer-btns').querySelectorAll('.opt-btn').forEach(b=>{
+    b.classList.toggle('selected',b.getAttribute('onclick')&&b.getAttribute('onclick').includes(`'${c.payer}'`));
+  });
+  document.getElementById('client-modal').classList.add('open');
+}
+function closeClientModal(){document.getElementById('client-modal').classList.remove('open');}
+function saveClient(){
+  const name=document.getElementById('cf-name').value.trim();
+  if(!name)return alert('Please enter a client name.');
+  const client={id:editClientId||'c'+nextCId++,name,dob:document.getElementById('cf-dob').value,payer:newClientPayer,notes:document.getElementById('cf-notes').value};
+  if(editClientId){clients=clients.map(c=>c.id===editClientId?client:c);}else{clients.push(client);}
+  closeClientModal();renderSettings();persist();
+}
+function deleteClient(id){if(!confirm('Remove this client?'))return;clients=clients.filter(c=>c.id!==id);renderSettings();persist();}
+
+/* Export */
 function getScopedData(scope){
   if(scope==='filtered')return getFiltered();
   if(scope==='unpaid')return claims.filter(c=>['Draft','Submitted','Pending','Approved','On Hold'].includes(c.status));
@@ -654,39 +787,19 @@ function getScopedData(scope){
   return claims;
 }
 function buildCSV(data,scope){
-  if(scope==='payroll'){
-    return ['Provider\tClaims\tTotal Billed\tProvider Owed\tGCM Net',...data.map(r=>[r.provider,r.claims,r.billed,r.providerOwed,r.gcmNet].join('\t'))].join('\n');
-  }
+  if(scope==='payroll'){return['Provider\tClaims\tTotal Billed\tProvider Owed\tGCM Net',...data.map(r=>[r.provider,r.claims,r.billed,r.providerOwed,r.gcmNet].join('\t'))].join('\n');}
   const h='Date of Service\tClient\tProvider\tCode\tUnits\tTier\tBilled\tProv Pay %\tProv Pay $\tGCM Net\tPayer\tStatus\tStart\tEnd\tNotes';
   const rows=data.map(c=>[fmtDate(c.dos),c.client,c.provider,c.code,c.units,c.tier,Number(c.amount).toFixed(2),Math.round((c.provRate||0.75)*100)+'%',pp(c).toFixed(2),gn(c).toFixed(2),c.payer,c.status,c.start||'',c.end||'',(c.notes||'').replace(/\t/g,' ')].join('\t'));
   const tot=data.reduce((a,c)=>a+Number(c.amount),0),tp=data.reduce((a,c)=>a+pp(c),0),tn=data.reduce((a,c)=>a+gn(c),0);
   rows.push(`\t\t\t\t\t\t${tot.toFixed(2)}\t\t${tp.toFixed(2)}\t${tn.toFixed(2)}\t\t\t\t\tTOTAL`);
   return [h,...rows].join('\n');
 }
-function setScope(scope,btn){
-  currentScope=scope;
-  document.querySelectorAll('.scope-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-  document.getElementById('csv-preview').value=buildCSV(getScopedData(scope),scope);
-  document.getElementById('copy-ok').classList.remove('show');
-}
-function copyCSV(){
-  const ta=document.getElementById('csv-preview');ta.select();ta.setSelectionRange(0,99999);
-  try{navigator.clipboard.writeText(ta.value).then(()=>{document.getElementById('copy-ok').classList.add('show');setTimeout(()=>document.getElementById('copy-ok').classList.remove('show'),4000);});}
-  catch(e){document.execCommand('copy');document.getElementById('copy-ok').classList.add('show');setTimeout(()=>document.getElementById('copy-ok').classList.remove('show'),4000);}
-}
-function openExport(){
-  currentScope='all';document.querySelectorAll('.scope-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
-  document.getElementById('csv-preview').value=buildCSV(getScopedData('all'),'all');
-  document.getElementById('copy-ok').classList.remove('show');
-  document.getElementById('export-modal').classList.add('open');
-}
+function setScope(scope,btn){currentScope=scope;document.querySelectorAll('.scope-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('csv-preview').value=buildCSV(getScopedData(scope),scope);document.getElementById('copy-ok').classList.remove('show');}
+function copyCSV(){const ta=document.getElementById('csv-preview');ta.select();ta.setSelectionRange(0,99999);try{navigator.clipboard.writeText(ta.value).then(()=>{document.getElementById('copy-ok').classList.add('show');setTimeout(()=>document.getElementById('copy-ok').classList.remove('show'),4000);});}catch(e){document.execCommand('copy');document.getElementById('copy-ok').classList.add('show');setTimeout(()=>document.getElementById('copy-ok').classList.remove('show'),4000);}}
+function openExport(){currentScope='all';document.querySelectorAll('.scope-btn').forEach((b,i)=>b.classList.toggle('active',i===0));document.getElementById('csv-preview').value=buildCSV(getScopedData('all'),'all');document.getElementById('copy-ok').classList.remove('show');document.getElementById('export-modal').classList.add('open');}
 function closeExport(){document.getElementById('export-modal').classList.remove('open');}
 
-if(sessionStorage.getItem('gcm-auth')==='1'){
-  document.getElementById('auth-screen').style.display='none';
-  document.getElementById('app').style.display='block';
-  loadClaims();
-}
+if(sessionStorage.getItem('gcm-auth')==='1'){document.getElementById('auth-screen').style.display='none';document.getElementById('app').style.display='block';loadAll();}
 </script>
 </body>
 </html>
